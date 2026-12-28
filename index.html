@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transcheck — Required Documents Checklist</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <path d="m9 15 2 2 4-4"></path>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Transcheck</span>
+            <span class="brand-tag">Required Documents</span>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <button class="btn btn-secondary btn-sm" type="button" id="copyBtn">Copy Checklist</button>
+          <button class="btn btn-secondary btn-sm" type="button" id="printBtn">Print Checklist</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="eyebrow">
+          <span class="pulse-dot"></span>
+          Preparation Checklist
+        </div>
+        <h1>Required Supporting Documents</h1>
+        <p class="hero-sub">
+          Choose your translation process below to see an organised checklist of everything you need to prepare before uploading. Tick items off as you go — your progress saves automatically in this browser.
+        </p>
+      </section>
+
+      <!-- Translation Process Tabs -->
+      <section class="process-strip" aria-label="Select translation process" id="processStrip"></section>
+
+      <!-- Main Two-Column Checklist Layout -->
+      <div class="main-grid">
+        <section class="checklist-col" aria-live="polite">
+          <!-- Process Header & Progress -->
+          <div class="card progress-card">
+            <div class="progress-head">
+              <div>
+                <div class="badge-row" id="processBadges"></div>
+                <h2 id="processTitle">Certified Translation</h2>
+                <p id="processDesc"></p>
+              </div>
+              <div class="readiness-circle" id="readinessBadge">
+                <strong id="readinessPct">0%</strong>
+                <span>ready</span>
+              </div>
+            </div>
+
+            <div class="bar-wrap">
+              <div class="bar-meta">
+                <span id="essentialCountText">0 of 0 essential items ready</span>
+                <button type="button" class="text-btn" id="resetProcessBtn">Reset this checklist</button>
+              </div>
+              <div class="progress-bar"><span id="progressFill" style="width: 0%"></span></div>
+            </div>
+
+            <div class="filter-row" role="tablist" aria-label="Filter checklist items" id="filterRow">
+              <button type="button" class="filter-chip active" data-filter="all">All items</button>
+              <button type="button" class="filter-chip" data-filter="required">Required only</button>
+              <button type="button" class="filter-chip" data-filter="pending">Not ready yet</button>
+              <button type="button" class="filter-chip" data-filter="done">Ready</button>
+            </div>
+          </div>
+
+          <!-- Grouped Checklist Sections -->
+          <div id="checklistGroups" class="groups-stack"></div>
+        </section>
+
+        <!-- Sticky Summary Sidebar -->
+        <aside class="side-col" aria-label="Process summary and upload tips">
+          <div class="card summary-card">
+            <span class="mini-eyebrow">Process Overview</span>
+            <h3 id="sideProcessName">Certified Translation</h3>
+
+            <div class="meta-grid" id="sideMetaGrid"></div>
+
+            <div class="status-split">
+              <div class="split-box">
+                <span>Required Ready</span>
+                <strong id="reqReadyNum">0 / 0</strong>
+              </div>
+              <div class="split-box">
+                <span>Optional Ready</span>
+                <strong id="optReadyNum">0 / 0</strong>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-lg full-width" type="button" id="proceedBtn">
+              Ready to Upload Documents
+            </button>
+            <p class="side-note" id="proceedHint">Complete all required items to confirm you are ready.</p>
+          </div>
+
+          <div class="card tips-card">
+            <h3>Scan &amp; File Tips</h3>
+            <ul class="tips-list">
+              <li><strong>Format:</strong> Clear PDF, JPG, or PNG files (300 DPI recommended).</li>
+              <li><strong>Full page:</strong> Include all borders, stamps, seals, and signatures.</li>
+              <li><strong>Both sides:</strong> Always scan the back page if it has notes or seals.</li>
+              <li><strong>No glare:</strong> Avoid camera flash on glossy or laminated paper.</li>
+              <li><strong>File names:</strong> Label files clearly (e.g. <code>birth-cert-front.pdf</code>).</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
